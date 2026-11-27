@@ -97,6 +97,8 @@ in
     orbit-nvim
     orbit-nvim-cli
     neovim
+    gcc
+    tree-sitter
     starship
     swaybg
     hyprpaper
