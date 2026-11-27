@@ -135,7 +135,9 @@ in
         "QT_QPA_PLATFORM,wayland;xcb"
         "QT_WAYLAND_DISABLE_WINDOWDECORATION,1"
         "QT_QPA_PLATFORMTHEME,qt5ct;qt6ct"
-        "QT_ICON_THEME,Colloid-Dark"
+        "QT_ICON_THEME,Papirus-Dark"
+        "GTK_THEME,Dracula"
+        "EDITOR,orbit-nvim-cli"
         "WLR_NO_HARDWARE_CURSORS,1"
         "HYPRLAND_NO_SD_NOTIFY,1"
       ];
@@ -148,22 +150,21 @@ in
         "${pkgs.hyprpolkitagent}/libexec/hyprpolkitagent"
         "wl-paste --type text --watch cliphist store"
         "spice-vdagent"
-        "swww-daemon"
-        "sh -c 'sleep 0.5 && swww img ~/Pictures/Wallpapers/default.png'"
-        "waybar"
+        "sh -c 'if systemd-detect-virt --vm >/dev/null 2>&1; then exec swaybg -i ~/Pictures/Wallpapers/orbit-aurora.png -m fill; else swww-daemon & sleep 0.5 && swww img ~/Pictures/Wallpapers/orbit-aurora.png; fi'"
+        "orbit-shell"
         "dunst"
-        "toggle-keybinds-bg --start"
         "gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'"
-        "gsettings set org.gnome.desktop.interface icon-theme 'Colloid-Dark'"
+        "gsettings set org.gnome.desktop.interface gtk-theme 'Dracula'"
+        "gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark'"
       ];
 
-      # ---- LOOK AND FEEL (Omarchy-esque Tokyo Night) ----
+      # ---- LOOK AND FEEL (Orbit OS Dracula) ----
       general = {
-        gaps_in = 4;
-        gaps_out = 8;
+        gaps_in = 3;
+        gaps_out = 6;
         border_size = 2;
-        "col.active_border" = "rgba(7aa2f7ee) rgba(bb9af7ee) 45deg";
-        "col.inactive_border" = "rgba(414868aa)";
+        "col.active_border" = "rgba(bd93f9ee)";
+        "col.inactive_border" = "rgba(44475aaa)";
         resize_on_border = true;
         extend_border_grab_area = 8;
         hover_icon_on_border = true;
@@ -172,19 +173,24 @@ in
       };
 
       decoration = {
-        rounding = 8;
+        rounding = 11;
         active_opacity = 1.0;
-        inactive_opacity = 1.0;
+        inactive_opacity = 0.96;
 
         shadow = {
           enabled = true;
-          range = 14;
+          range = 16;
           render_power = 3;
-          color = "rgba(00000055)";
+          color = "rgba(7d5fa344)";
         };
 
         blur = {
-          enabled = false;
+          enabled = true;
+          size = 6;
+          passes = 3;
+          vibrancy = 0.2;
+          popups = true;
+          new_optimizations = true;
         };
       };
 
@@ -283,32 +289,33 @@ in
       ];
 
       layerrule = [
-        "no_anim on, match:namespace ^(waybar|conky-keybinds-bg)$"
+        "blur on, ignore_alpha 0.05, match:namespace ^(orbit-top-bar|orbit-bottom-dock|waybar|rofi)$"
       ];
 
-      # ---- KEYBINDS (Omarchy-aligned) ----
+      # ---- KEYBINDS (Orbit OS Suite + Muscle Memory) ----
       "$mainMod" = "SUPER";
 
       bind = [
-        # Core App Binds
-        "$mainMod, RETURN, exec, kitty"
-        "$mainMod, B, exec, brave"
-        "$mainMod, E, exec, thunar"
+        # Core Orbit Suite Binds
+        "$mainMod, RETURN, exec, orbit-term"
+        "$mainMod, B, exec, sh -c 'command -v brave >/dev/null && exec brave || exec firefox'"
+        "$mainMod, E, exec, orbit-files"
+        "$mainMod, N, exec, orbit-nvim"
+        "$mainMod, W, exec, orbit-theme"
         "$mainMod, C, killactive,"
-        "$mainMod, W, killactive,"
-        "$mainMod SHIFT, D, exec, discord"
-        "$mainMod SHIFT, ESCAPE, exec, kitty -e btop"
+        "$mainMod SHIFT, D, exec, rofi -show drun"
+        "$mainMod SHIFT, ESCAPE, exec, orbit-term -e btop"
 
         # App Launcher & System Menus
-        ", F24, exec, rofi -show drun"
-        "$mainMod, space, exec, rofi -show drun"
-        "$mainMod, R, exec, rofi -show drun"
-        "$mainMod, D, exec, rofi -show drun"
+        ", F24, exec, orbit-launch"
+        "$mainMod, space, exec, orbit-launch"
+        "$mainMod, R, exec, orbit-launch"
+        "$mainMod, D, exec, orbit-launch"
         "$mainMod, Q, exec, hypr-power-menu"
         "$mainMod, K, exec, toggle-keybinds-bg"
 
         # System Management
-        "$mainMod SHIFT, R, exec, sh -c 'hyprctl reload && pkill waybar; waybar &'"
+        "$mainMod SHIFT, R, exec, sh -c 'hyprctl reload && (pkill -f \"[o]rbit_suite\\.shell\"; setsid orbit-shell >/dev/null 2>&1 &)'"
         "$mainMod CONTROL, L, exec, hyprlock"
         "$mainMod SHIFT, V, exec, hypr-clipboard"
 
@@ -371,7 +378,7 @@ in
       ];
 
       bindr = [
-        "SUPER, Super_L, exec, rofi -show drun"
+        "SUPER, Super_L, exec, orbit-launch"
       ];
 
       bindm = [

@@ -45,10 +45,10 @@
     # ---- MODIFIER & APPS -------
     # ----------------------------
     mod = "mod4"  # Super / Windows key
-    terminal = "kitty"
-    file_manager = "thunar"
+    terminal = "orbit-term"
+    file_manager = "orbit-files"
     browser = "brave"
-    wallpaper_path = os.path.expanduser("~/Pictures/Wallpapers/default.png")
+    wallpaper_path = os.path.expanduser("~/Pictures/Wallpapers/orbit-aurora.png")
 
     # -----------------------------------------------
     # ---- TOKYO NIGHT FROSTED PALETTE --------------

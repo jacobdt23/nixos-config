@@ -151,6 +151,7 @@ let
 in
 {
   imports = [
+    ./modules/home/orbit.nix
     ./modules/home/hyprland.nix
     ./modules/home/qtile.nix
   ];
@@ -159,8 +160,9 @@ in
   home.homeDirectory = "/home/jacob";
   home.stateVersion = "25.11";
 
-  # Hardwire wallpaper asset directly into ~/Pictures/Wallpapers/default.png
-  home.file."Pictures/Wallpapers/default.png".source = ./assets/default.png;
+  # Hardwire Orbit wallpaper assets into ~/Pictures/Wallpapers/
+  home.file."Pictures/Wallpapers/default.png".source = ./assets/orbit-aurora.png;
+  home.file."Pictures/Wallpapers/orbit-aurora.png".source = ./assets/orbit-aurora.png;
 
   home.packages = with pkgs; [
     fastfetch
@@ -169,31 +171,45 @@ in
     bat
     claude-lm
   ]
-  ++ lib.optionals (pkgs ? colloid-icon-theme) [ pkgs.colloid-icon-theme ]
   ++ lib.optionals (pkgs ? claude-code) [ pkgs.claude-code ]
   ++ lib.optionals (pkgs ? lmstudio) [ pkgs.lmstudio ];
 
-  # --- SYSTEM-WIDE GTK & QT ICONS (Colloid-Dark) ---
+  # --- SYSTEM-WIDE GTK & QT THEME (Dracula + Papirus-Dark) ---
   gtk = {
     enable = true;
-    iconTheme = lib.mkIf (pkgs ? colloid-icon-theme) {
-      name = "Colloid-Dark";
-      package = pkgs.colloid-icon-theme;
+    theme = {
+      name = "Dracula";
+      package = pkgs.dracula-theme;
+    };
+    iconTheme = {
+      name = "Papirus-Dark";
+      package = pkgs.papirus-icon-theme;
+    };
+    font = {
+      name = "JetBrainsMono Nerd Font";
+      size = 11;
     };
     gtk3.extraConfig = {
       gtk-application-prefer-dark-theme = 1;
+      gtk-decoration-layout = ":minimize,maximize,close";
     };
-    gtk4 = {
-      theme = null;
-      extraConfig = {
-        gtk-application-prefer-dark-theme = 1;
-      };
+    gtk4.extraConfig = {
+      gtk-application-prefer-dark-theme = 1;
+      gtk-decoration-layout = ":minimize,maximize,close";
+    };
+  };
+
+  dconf.settings = {
+    "org/gnome/desktop/interface" = {
+      color-scheme = "prefer-dark";
+      gtk-theme = "Dracula";
+      icon-theme = "Papirus-Dark";
     };
   };
 
   home.file.".config/qt5ct/qt5ct.conf".text = ''
     [Appearance]
-    icon_theme=Colloid-Dark
+    icon_theme=Papirus-Dark
     standard_dialogs=gtk3
     style=Fusion
 
@@ -204,7 +220,7 @@ in
 
   home.file.".config/qt6ct/qt6ct.conf".text = ''
     [Appearance]
-    icon_theme=Colloid-Dark
+    icon_theme=Papirus-Dark
     standard_dialogs=gtk3
     style=Fusion
 
@@ -256,8 +272,11 @@ in
     interactiveShellInit = ''
       set -g fish_greeting ""
       set -g fish_prompt_pwd_dir_length 0
-      set -gx EDITOR nvim
-      set -gx VISUAL nvim
+      set -gx EDITOR orbit-nvim-cli
+      set -gx VISUAL orbit-nvim-cli
+      if type -q starship
+        starship init fish | source
+      end
       if type -q fastfetch
         fastfetch
       end

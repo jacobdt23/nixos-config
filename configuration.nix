@@ -8,10 +8,10 @@
 
   nixpkgs.config.allowUnfree = true;
 
-  # --- HyprFrost NixOS Identity (/etc/os-release) ---
+  # --- Orbit OS (NixOS) Identity (/etc/os-release) ---
   system.nixos = {
-    distroName = "HyprFrost NixOS";
-    distroId = "hyprfrost";
+    distroName = "Orbit OS (NixOS)";
+    distroId = "orbit-nixos";
   };
 
   # --- Bootloader & Kernel ---
@@ -107,9 +107,11 @@
   };
 
   # --- Users & Home Manager Integration ---
+  programs.fish.enable = true;
   users.users.jacob = {
     isNormalUser = true;
     description = "Jacob Turner";
+    shell = pkgs.fish;
     extraGroups = [ "wheel" "networkmanager" "video" "audio" "libvirtd" ];
   };
 

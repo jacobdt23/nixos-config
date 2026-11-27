@@ -1,5 +1,5 @@
 {
-  description = "HyprFrost NixOS — Jacob's Omarchy-esque NixOS configuration & custom ISO";
+  description = "Orbit OS (NixOS) — Hyprland + Qtile + Orbit GTK 4 Suite + LazyVim";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -14,7 +14,8 @@
       system = "x86_64-linux";
     in
     {
-      # Reusable module for applying the HyprFrost NixOS desktop on other NixOS hosts
+      # Reusable module for applying the Orbit OS desktop on other NixOS hosts
+      nixosModules.orbit = ./configuration.nix;
       nixosModules.hyprfrost = ./configuration.nix;
 
       nixosConfigurations = {
