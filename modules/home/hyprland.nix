@@ -319,12 +319,11 @@ in
         "$mainMod CONTROL, L, exec, hyprlock"
         "$mainMod SHIFT, V, exec, hypr-clipboard"
 
-        # Screenshot Utility (Flameshot wrapper)
-        ", Print, exec, hypr-screenshot"
-        "SHIFT, Print, exec, hypr-screenshot full"
-        "$mainMod, Print, exec, hypr-screenshot"
-        "$mainMod SHIFT, S, exec, hypr-screenshot"
-        "$mainMod CONTROL, S, exec, hypr-screenshot config"
+        # Screenshot Utility (Orbit Shot)
+        ", Print, exec, orbit-shot"
+        "SHIFT, Print, exec, orbit-shot --monitor"
+        "$mainMod, Print, exec, orbit-shot --window"
+        "$mainMod SHIFT, S, exec, orbit-shot --region"
 
         # Window Management
         "$mainMod, V, togglefloating,"

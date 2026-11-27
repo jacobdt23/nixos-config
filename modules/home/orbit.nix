@@ -64,6 +64,11 @@ let
     module = "orbit_suite.theme";
     src = orbitSuiteSrc;
   };
+  orbit-shot = mkOrbitApp {
+    name = "orbit-shot";
+    module = "orbit_suite.shot";
+    src = orbitSuiteSrc;
+  };
   orbit-shell = mkOrbitApp {
     name = "orbit-shell";
     module = "orbit_suite.shell";
@@ -93,6 +98,7 @@ in
     orbit-view
     orbit-launch
     orbit-theme
+    orbit-shot
     orbit-shell
     orbit-nvim
     orbit-nvim-cli
@@ -215,6 +221,14 @@ in
       icon = "preferences-desktop-wallpaper";
       terminal = false;
       categories = [ "Settings" "DesktopSettings" ];
+    };
+    "dev.orbit.Shot" = {
+      name = "Orbit Shot";
+      comment = "Wayland/Hyprland Screenshot Utility (Region, Window, Monitor, Annotate)";
+      exec = "orbit-shot";
+      icon = "applets-screenshooter";
+      terminal = false;
+      categories = [ "Graphics" "Utility" ];
     };
   };
 }
